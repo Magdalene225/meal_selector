@@ -1,0 +1,270 @@
+:root {
+  --bg: #f7f4eb;
+  --ink: #111111;
+  --muted: #5d5a52;
+  --accent: #ff7a18;
+  --accent-2: #2e7d32;
+  --card: #fffdf8;
+  --line: #dbd4c5;
+  --danger: #c7362f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 0%, #ffe8cf, transparent 35%),
+    radial-gradient(circle at 100% 0%, #d8f3dc, transparent 45%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+.bg-shape {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(35px);
+  opacity: 0.35;
+  z-index: -1;
+}
+
+.bg-shape-1 {
+  width: 260px;
+  height: 260px;
+  top: 8%;
+  left: -80px;
+  background: #ffc785;
+}
+
+.bg-shape-2 {
+  width: 360px;
+  height: 360px;
+  right: -130px;
+  bottom: 5%;
+  background: #9dd9a1;
+}
+
+.app-shell {
+  width: min(980px, 92vw);
+  margin: 2.2rem auto 3rem;
+}
+
+.hero h1 {
+  margin: 0.2rem 0;
+  font-family: "Fraunces", serif;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+}
+
+.kicker {
+  display: inline-block;
+  margin: 0;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.subtitle {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  max-width: 68ch;
+}
+
+.notice {
+  margin: 1rem 0 1.4rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffcf3;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.65rem 0.95rem;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tab-btn.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.tab-panel {
+  display: none;
+  animation: rise 0.28s ease;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 1rem;
+}
+
+#admin-auth {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.62rem 0.72rem;
+  background: #fff;
+  margin-bottom: 0.75rem;
+}
+
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.day-box {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 0.65rem;
+  background: #fffefa;
+}
+
+.day-box h4 {
+  margin: 0 0 0.45rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.45rem 0;
+}
+
+.btn {
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+  background: #fff;
+  font-weight: 600;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: #e06204;
+  color: #1e1407;
+}
+
+.btn.danger {
+  background: var(--danger);
+  border-color: #9a271f;
+  color: #fff;
+}
+
+.file-btn {
+  display: inline-block;
+}
+
+.message {
+  min-height: 1.2rem;
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+.week-pill {
+  display: inline-block;
+  margin-top: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.38rem 0.62rem;
+  background: #fff;
+}
+
+.output-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.7rem;
+}
+
+.total-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.75rem;
+  background: #fff;
+}
+
+.total-card h4 {
+  margin: 0 0 0.45rem;
+}
+
+.total-card ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 0.55rem 0.4rem;
+  vertical-align: top;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: min(980px, 95vw);
+  }
+}

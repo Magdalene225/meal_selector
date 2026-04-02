@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: meal-selector
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: DB_PATH
+        value: /var/data/meal-selector.db
+    disk:
+      name: meal-data
+      mountPath: /var/data
+      sizeGB: 1
